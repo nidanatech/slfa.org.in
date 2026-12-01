@@ -6,7 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Event extends Model
 {
-    protected $appends = ['public_slug'];
+    protected $appends = ['public_slug', 'youtube_video_id'];
+
+    public function getYoutubeVideoIdAttribute(): ?string
+    {
+        return \App\Support\YouTube::videoId($this->youtube_url);
+    }
 
     public function getPublicSlugAttribute(): string
     {
@@ -29,7 +34,7 @@ class Event extends Model
         'adult_price', 'child_price', 'child_age_range', 'contact_details',
         'public_id', 'admission_enabled', 'admission_closes_at',
         'meta_title', 'meta_description', 'og_image_path',
-        'promo_video_path', 'promo_poster_path', 'promo_transcript',
+        'promo_video_path', 'promo_poster_path', 'promo_transcript', 'youtube_url',
     ];
 
     protected function casts(): array

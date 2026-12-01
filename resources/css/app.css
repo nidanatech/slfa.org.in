@@ -1126,6 +1126,13 @@ section.bg-\[\#faf9f7\] {
 .event-promo-transcript p { margin-top: 10px; line-height: 1.7; white-space: pre-wrap; }
 @media(prefers-reduced-motion:reduce) { .event-promo-play img { transition: none; transform: none !important; } }
 
+.youtube-video { width: min(100%, 560px); margin: 18px 0; }
+.cream-hero-event-band .youtube-video { max-width: 320px; }
+.youtube-video-screen { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; overflow: hidden; background: #17281e; }
+.youtube-video-screen iframe, .youtube-video-screen .event-promo-play { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-height: 200px; border: 0; }
+.youtube-video-screen .event-promo-play { display: grid; }
+.youtube-watch-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: #176a42; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+
 /* Keep the full group in view and keep mobile gallery captions out of narrow panels. */
 .cream-story-3 .cream-story-media { aspect-ratio: 3 / 2; }
 .cream-updates .community-journal .journal-select { position: absolute; inset: 0; width: 100%; height: 100%; }

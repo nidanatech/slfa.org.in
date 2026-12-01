@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\NewsPost;
 use App\Models\NewsPhoto;
+use App\Rules\YouTubeVideoUrl;
+use App\Support\YouTube;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Storage;
@@ -32,6 +34,7 @@ class AdminNewsController extends Controller
             'published_at' => 'nullable|date',
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:320',
+            'youtube_url' => ['nullable', 'string', 'max:2048', new YouTubeVideoUrl],
             'cover_image' => 'nullable|image|mimes:jpeg,png,webp,avif|max:5120',
             'og_image' => 'nullable|image|mimes:jpeg,png,webp,avif|max:5120',
             'gallery_images' => 'nullable|array|max:50',
@@ -47,6 +50,7 @@ class AdminNewsController extends Controller
         unset($validated['cover_image']);
         unset($validated['og_image']);
         unset($validated['gallery_images']);
+        if (! empty($validated['youtube_url'])) $validated['youtube_url'] = 'https://www.youtube.com/watch?v='.YouTube::videoId($validated['youtube_url']);
         $validated['author_id'] = $request->user()->id;
 
         $news = NewsPost::create($validated);
@@ -70,6 +74,7 @@ class AdminNewsController extends Controller
             'published_at' => 'nullable|date',
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:320',
+            'youtube_url' => ['nullable', 'string', 'max:2048', new YouTubeVideoUrl],
             'cover_image' => 'nullable|image|mimes:jpeg,png,webp,avif|max:5120',
             'og_image' => 'nullable|image|mimes:jpeg,png,webp,avif|max:5120',
             'gallery_images' => 'nullable|array|max:50',
@@ -89,6 +94,7 @@ class AdminNewsController extends Controller
         unset($validated['cover_image']);
         unset($validated['og_image']);
         unset($validated['gallery_images']);
+        if (! empty($validated['youtube_url'])) $validated['youtube_url'] = 'https://www.youtube.com/watch?v='.YouTube::videoId($validated['youtube_url']);
         $news->update($validated);
         $this->addPhotos($request, $news);
 

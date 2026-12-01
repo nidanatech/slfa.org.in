@@ -57,13 +57,24 @@ export default function BackgroundMusic({ initialPage }) {
     }, [publicPage, autoplayBlocked]);
     useEffect(() => {
         const pauseForVideo = event => {
-            if (event.target instanceof HTMLVideoElement && !event.target.muted && audio.current && !audio.current.paused) {
+            if (event.target instanceof HTMLVideoElement && !event.target.muted && audio.current) {
                 pausedForVideo.current = true;
+                setAutoplayBlocked(false);
+                setNotice('');
+                audio.current.pause();
+            }
+        };
+        const pauseForEmbed = () => {
+            if (audio.current) {
+                pausedForVideo.current = true;
+                setAutoplayBlocked(false);
+                setNotice('');
                 audio.current.pause();
             }
         };
         document.addEventListener('play', pauseForVideo, true);
-        return () => document.removeEventListener('play', pauseForVideo, true);
+        window.addEventListener('slfa:pause-background-music', pauseForEmbed);
+        return () => { document.removeEventListener('play', pauseForVideo, true); window.removeEventListener('slfa:pause-background-music', pauseForEmbed); };
     }, []);
 
     const togglePlayback = async () => {

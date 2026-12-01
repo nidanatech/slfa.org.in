@@ -6,7 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class NewsPost extends Model
 {
-    protected $appends = ['public_slug'];
+    protected $appends = ['public_slug', 'youtube_video_id'];
+
+    public function getYoutubeVideoIdAttribute(): ?string
+    {
+        return \App\Support\YouTube::videoId($this->youtube_url);
+    }
 
     public function getPublicSlugAttribute(): string
     {
@@ -24,7 +29,7 @@ class NewsPost extends Model
     protected $fillable = [
         'title', 'body', 'category',
         'cover_image_path', 'published_at', 'author_id',
-        'public_id', 'meta_title', 'meta_description', 'og_image_path',
+        'public_id', 'meta_title', 'meta_description', 'og_image_path', 'youtube_url',
     ];
 
     protected function casts(): array

@@ -9,6 +9,7 @@ import MistCanvas from '@/Components/MistCanvas';
 import { InterestExplorer, PhotoJournal, EventCountdown } from '@/Components/CommunityPlay';
 import { coverImageUrl } from '@/lib/coverImageUrl';
 import EventPromoVideo from '@/Components/EventPromoVideo';
+import YouTubeVideo from '@/Components/YouTubeVideo';
 
 const cultureImages = [
     '/images/carousel/kandyan-light.webp',
@@ -66,6 +67,7 @@ export default function Home({ auth, latestNews = [], upcomingEvents = [] }) {
                                 {/gala/i.test(event.title) && <p className="event-invitation">An evening of music, friendship & celebration.</p>}
                                 <EventCountdown start={event.start_at} />
                                 <EventPromoVideo key={event.public_id} event={event} />
+                                {event.youtube_video_id && <YouTubeVideo key={`youtube-${event.public_id}`} videoId={event.youtube_video_id} title={event.title} poster={event.promo_poster_path || event.cover_image_path} />}
                                 <time dateTime={event.start_at}>{dateLabel(event.start_at)}</time>
                                 {event.location && <p className="cream-location"><MapPin size={15} aria-hidden="true" />{event.location}</p>}
                             </> : <p>Connect, celebrate, and build meaningful relationships.</p>}

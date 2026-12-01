@@ -11,6 +11,8 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use App\Rules\YouTubeVideoUrl;
+use App\Support\YouTube;
 
 class AdminEventController extends Controller
 {
@@ -90,6 +92,7 @@ class AdminEventController extends Controller
             'admission_closes_at' => 'nullable|date|before_or_equal:start_at',
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:320',
+            'youtube_url' => ['nullable', 'string', 'max:2048', new YouTubeVideoUrl],
             'cover_image' => 'nullable|image|mimes:jpeg,png,webp,avif|max:5120',
             'programme_image' => 'nullable|image|mimes:jpeg,png,webp,avif|max:5120',
             'og_image' => 'nullable|image|mimes:jpeg,png,webp,avif|max:5120',
@@ -110,6 +113,7 @@ class AdminEventController extends Controller
         ]);
 
         $programme = $validated['programme'] ?? [];
+        if (! empty($validated['youtube_url'])) $validated['youtube_url'] = 'https://www.youtube.com/watch?v='.YouTube::videoId($validated['youtube_url']);
         $sponsors = $validated['sponsors'] ?? [];
         unset($validated['programme'], $validated['sponsors'], $validated['cover_image'], $validated['programme_image'], $validated['og_image'], $validated['promo_video'], $validated['promo_poster'], $validated['remove_promo_video'], $validated['remove_promo_poster']);
 

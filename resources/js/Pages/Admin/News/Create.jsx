@@ -3,6 +3,7 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import { ArrowLeft, Save } from 'lucide-react';
 import { useNewsSave } from './useNewsSave';
+import YouTubeUrlField from '@/Components/YouTubeUrlField';
 
 export default function Create({ auth }) {
     const { data, setData, setError, clearErrors, errors } = useForm({
@@ -15,6 +16,7 @@ export default function Create({ auth }) {
         meta_description: '',
         og_image: null,
         gallery_images: [],
+        youtube_url: '',
     });
 
     const { submit, busy, progress } = useNewsSave({ data, setData, setError, clearErrors });
@@ -81,6 +83,7 @@ export default function Create({ auth }) {
                         {errors.gallery_images && <p className="text-sm text-red-600 mt-1">{errors.gallery_images}</p>}
                     </div>
 
+                    <YouTubeUrlField value={data.youtube_url} onChange={value => setData('youtube_url', value)} error={errors.youtube_url} />
                     <div>
                         <label className="block text-sm font-medium text-gray-700 mb-1">Content</label>
                         <textarea

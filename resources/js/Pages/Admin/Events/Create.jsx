@@ -3,6 +3,7 @@ import AdminLayout from '@/Layouts/AdminLayout';
 import { ArrowLeft, Plus, Save, Trash2 } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
 import { coverImageUrl } from '@/lib/coverImageUrl';
+import YouTubeUrlField from '@/Components/YouTubeUrlField';
 
 const fieldClass = 'mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-slfa-maroon focus:ring-slfa-maroon';
 const localDateTime = (value, zone = 'Asia/Kolkata') => value ? new Intl.DateTimeFormat('sv-SE', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(value)).replace(' ', 'T') : '';
@@ -36,6 +37,7 @@ export default function Create({ auth, event }) {
         promo_video: null,
         promo_poster: null,
         promo_transcript: event?.promo_transcript || '',
+        youtube_url: event?.youtube_url || '',
         remove_promo_video: false,
         remove_promo_poster: false,
         programme: (event?.programme_items || []).map(item => ({ id: item.id, time: item.time, title: item.title, details: item.details || '' })),
@@ -75,6 +77,7 @@ export default function Create({ auth, event }) {
             </section>
 
             <section className="space-y-5"><h2 className="border-b pb-3 text-lg font-normal">Promotional video</h2>
+                <YouTubeUrlField value={data.youtube_url} onChange={value => setData('youtube_url', value)} error={errors.youtube_url} />
                 <p className="text-sm text-gray-600">Optional MP4, up to 30 MB. Compress for web before uploading. It appears below the countdown for the featured upcoming event and on its event page.</p>
                 {event?.promo_video_path && <div className="space-y-2"><video controls preload="none" className="max-h-56 max-w-full" src={coverImageUrl(event.promo_video_path)} /><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={data.remove_promo_video} onChange={e => setData('remove_promo_video', e.target.checked)} /> Remove current video when saved</label></div>}
                 <label className="block text-sm font-medium">{event?.promo_video_path ? 'Replace video' : 'Upload video'}<input type="file" accept="video/mp4,.mp4" className={fieldClass} onChange={e => setData('promo_video', e.target.files[0] || null)} />{errors.promo_video && <span className="text-red-700">{errors.promo_video}</span>}</label>

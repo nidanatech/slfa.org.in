@@ -5,6 +5,7 @@ import { ArrowLeft, Save } from 'lucide-react';
 import dayjs from 'dayjs';
 import { coverImageUrl } from '@/lib/coverImageUrl';
 import { useNewsSave } from './useNewsSave';
+import YouTubeUrlField from '@/Components/YouTubeUrlField';
 
 export default function Edit({ auth, post }) {
     const { data, setData, setError, clearErrors, errors } = useForm({
@@ -17,6 +18,7 @@ export default function Edit({ auth, post }) {
         meta_description: post.meta_description || '',
         og_image: null,
         gallery_images: [],
+        youtube_url: post.youtube_url || '',
         _method: 'put',
     });
 
@@ -86,6 +88,7 @@ export default function Edit({ auth, post }) {
                         {post.photos?.length > 0 && <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">{post.photos.map(photo => <div key={photo.id}><img src={coverImageUrl(photo.path)} alt={photo.caption || post.title} className="aspect-square w-full object-cover" /><button type="button" onClick={() => { if (window.confirm('Remove this photo?')) router.delete(route('admin.news.photos.destroy', [post.id, photo.id]), { preserveScroll: true }); }} className="mt-1 text-xs font-normal text-red-700 hover:underline">Remove photo</button></div>)}</div>}
                     </div>
 
+                    <YouTubeUrlField value={data.youtube_url} onChange={value => setData('youtube_url', value)} error={errors.youtube_url} />
                     <div>
                         <label className="block text-sm font-medium text-gray-700 mb-1">Content</label>
                         <textarea

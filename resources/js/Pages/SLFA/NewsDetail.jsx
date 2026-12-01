@@ -6,6 +6,7 @@ import dayjs from 'dayjs';
 import { coverImageUrl } from '@/lib/coverImageUrl';
 import { useState } from 'react';
 import MediaSlideshow from '@/Components/MediaSlideshow';
+import YouTubeVideo from '@/Components/YouTubeVideo';
 
 export default function NewsDetail({ auth, post }) {
     const [slideIndex, setSlideIndex] = useState(null);
@@ -21,6 +22,7 @@ export default function NewsDetail({ auth, post }) {
                     <article className="editorial-card editorial-card-green">
                         <div className="brand-article prose prose-lg max-w-none whitespace-pre-wrap text-gray-700">{post.body}</div>
                     </article>
+                    {post.youtube_video_id && <section className="mt-12 border-t border-[#d8ded2] pt-8" aria-labelledby="story-video-heading"><h2 id="story-video-heading" className="mb-5 font-lato text-3xl font-normal text-gray-950">Watch the video</h2><YouTubeVideo key={post.public_id} videoId={post.youtube_video_id} title={post.title} poster={post.cover_image_path} /></section>}
                     {post.photos?.length > 0 && <section className="mt-12 border-t border-[#d8ded2] pt-8" aria-labelledby="story-photos-heading">
                         <h2 id="story-photos-heading" className="font-lato text-3xl font-normal text-gray-950">Photos from this story</h2>
                         <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
