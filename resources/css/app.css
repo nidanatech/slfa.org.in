@@ -1292,3 +1292,17 @@ section.bg-\[\#faf9f7\] {
  .travel-destination-panel .travel-destination-copy { width: 100%; max-width: none; min-height: 0; padding: 215px 24px 30px; }
  .travel-destination-panel .travel-destination-controls { margin-top: 25px; }
 }
+
+/* News and event detail heroes use the cover as a full-width backdrop. */
+.slfa-brand .brand-page-hero-background { display: flex; align-items: center; min-height: 520px; isolation: isolate; }
+.brand-page-hero-background .brand-page-hero-inner { width: 100%; }
+.brand-page-hero-background .brand-page-hero-inner > div { max-width: min(56%, 650px); }
+.brand-hero-background { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.brand-hero-background img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 35%; }
+.brand-hero-background-veil { position: absolute; inset: 0; background: linear-gradient(90deg,#fff 0%,#fff 25%,rgba(255,255,255,.96) 39%,rgba(255,255,255,.73) 54%,rgba(255,255,255,.12) 82%),linear-gradient(0deg,rgba(255,255,255,.25),transparent 30%); }
+@media(max-width:767px) {
+ .slfa-brand .brand-page-hero-background { display: block; min-height: 0; padding-top: 300px; padding-bottom: 48px; }
+ .brand-page-hero-background .brand-page-hero-inner > div { max-width: none; }
+ .brand-hero-background img { height: 330px; object-position: center 30%; }
+ .brand-hero-background-veil { background: linear-gradient(180deg,rgba(255,255,255,.04) 0,rgba(255,255,255,.1) 155px,rgba(255,255,255,.84) 260px,#fff 330px); }
+}

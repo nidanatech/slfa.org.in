@@ -2,14 +2,15 @@ import { Link } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 
-export default function SLFAPageHero({ eyebrow, title, description, backHref, backLabel, image, images, children, compact = false }) {
+export default function SLFAPageHero({ eyebrow, title, description, backHref, backLabel, image, images, children, compact = false, backgroundImage = false }) {
     const photo = image || images?.[0];
+    const useBackground = backgroundImage && Boolean(photo);
     const reducedMotion = useReducedMotion();
 
     return (
-        <section className={`brand-page-hero ${compact ? 'brand-page-hero-compact' : ''}`}>
-            <div className="brand-hero-ambient" aria-hidden="true" />
-            <div className={`brand-page-hero-inner ${photo ? 'brand-page-hero-with-image' : ''}`}>
+        <section className={`brand-page-hero ${compact ? 'brand-page-hero-compact' : ''} ${useBackground ? 'brand-page-hero-background' : ''}`}>
+            {useBackground ? <div className="brand-hero-background" aria-hidden="true"><img src={photo} alt="" decoding="async" /><div className="brand-hero-background-veil" /></div> : <div className="brand-hero-ambient" aria-hidden="true" />}
+            <div className={`brand-page-hero-inner ${photo && !useBackground ? 'brand-page-hero-with-image' : ''}`}>
                 <motion.div
                     initial={reducedMotion ? false : { opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -21,7 +22,7 @@ export default function SLFAPageHero({ eyebrow, title, description, backHref, ba
                     {description && <p className="brand-hero-description">{description}</p>}
                     {children && <div className="brand-hero-actions">{children}</div>}
                 </motion.div>
-                {photo && (
+                {photo && !useBackground && (
                     <motion.div
                         className="brand-photo-frame brand-hero-photo"
                         initial={reducedMotion ? false : { opacity: 0, scale: 0.97, y: 12 }}

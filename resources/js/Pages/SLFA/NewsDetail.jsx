@@ -13,7 +13,7 @@ export default function NewsDetail({ auth, post }) {
     return (
         <SLFAWebsiteLayout user={auth.user} cream>
             <Head title={post.title} />
-            <SLFAPageHero eyebrow={post.category || 'News & activities'} title={post.title} backHref={`${route('happenings')}#news`} backLabel="Back to news" image={coverImageUrl(post.cover_image_path)}>
+            <SLFAPageHero eyebrow={post.category || 'News & activities'} title={post.title} backHref={`${route('happenings')}#news`} backLabel="Back to news" image={coverImageUrl(post.cover_image_path)} backgroundImage>
                 <span className="inline-flex items-center gap-2"><Calendar className="h-4 w-4 text-[#1B7A4A]" />Published {dayjs(post.published_at || post.created_at).format('MMMM D, YYYY')}</span>
             </SLFAPageHero>
 

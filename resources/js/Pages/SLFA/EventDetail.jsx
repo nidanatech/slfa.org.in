@@ -43,7 +43,7 @@ export default function EventDetail({ auth, event, isGoing, admissionsOpen, flas
         <SLFAWebsiteLayout user={auth.user} cream>
             <Head title={event.title} />
 
-            <SLFAPageHero eyebrow={event.event_type === 'Other' ? 'SLFA gathering' : event.event_type || 'SLFA event'} title={event.title} backHref={`${route('happenings')}#events`} backLabel="Back to events" image={coverImageUrl(event.cover_image_path)}>
+            <SLFAPageHero eyebrow={event.event_type === 'Other' ? 'SLFA gathering' : event.event_type || 'SLFA event'} title={event.title} backHref={`${route('happenings')}#events`} backLabel="Back to events" image={coverImageUrl(event.cover_image_path)} backgroundImage>
                 <span className="inline-flex items-center gap-2"><Calendar className="h-4 w-4 text-[#1B7A4A]" />{new Date(event.start_at).toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: zone })}</span>
                 <span className="inline-flex items-center gap-2"><Clock className="h-4 w-4 text-[#1B7A4A]" />{new Date(event.start_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: zone })}</span>
                 {event.location && <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-[#1B7A4A]" />{event.location}</span>}
