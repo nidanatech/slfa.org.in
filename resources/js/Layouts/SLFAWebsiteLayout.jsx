@@ -64,6 +64,7 @@ export default function SLFAWebsiteLayout({ children, user, darkNav = false, vib
                                     </span>
                                 </Link>
                             ))}
+                            <details className="service-nav"><summary className={linkBase}>Services</summary><div><Link href={route('services.hospital')}>Hospital services</Link><Link href={route('services.travel')}>Travel & tourism</Link></div></details>
 
                             {/* Divider */}
                             <div className="h-4 w-[1px] bg-gradient-to-b from-transparent via-[#D4AF37]/40 to-transparent"></div>
@@ -108,6 +109,7 @@ export default function SLFAWebsiteLayout({ children, user, darkNav = false, vib
                                 {link.name}
                             </Link>
                         ))}
+                        <div className="mobile-service-links"><span>Services</span><Link href={route('services.hospital')} onClick={() => setIsMobileMenuOpen(false)}>Hospital services</Link><Link href={route('services.travel')} onClick={() => setIsMobileMenuOpen(false)}>Travel & tourism</Link></div>
                         <div className="border-t border-white/10 pt-5 space-y-4">
                             {user ? (
                                 <>
@@ -148,6 +150,7 @@ export default function SLFAWebsiteLayout({ children, user, darkNav = false, vib
                             <h3>Explore SLFA</h3>
                             <ul>
                                 {navLinks.map(link => <li key={link.name}><Link href={link.href}>{link.name}</Link></li>)}
+                                <li><Link href={route('services.hospital')}>Hospital services</Link></li><li><Link href={route('services.travel')}>Travel & tourism</Link></li>
                             </ul>
                         </nav>
                         <nav aria-label="Legal and member links" className="cream-footer-nav">

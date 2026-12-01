@@ -15,6 +15,6 @@ class GalleryAlbum extends Model
 
     public function media()
     {
-        return $this->hasMany(GalleryMedia::class, 'album_id')->orderBy('sort_order');
+        return $this->hasMany(GalleryMedia::class, 'album_id')->orderBy('sort_order')->orderBy('id');
     }
 }

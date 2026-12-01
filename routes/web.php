@@ -76,7 +76,7 @@ Route::get('/news/{news:public_id}', function (\App\Models\NewsPost $news) {
 })->where('news', '[A-Za-z0-9-]+')->name('news.show');
 
 Route::get('/sitemap.xml', function () {
-    $urls = collect(['home', 'about', 'happenings', 'contact', 'membership'])
+    $urls = collect(['home', 'about', 'happenings', 'contact', 'membership', 'services.hospital', 'services.travel'])
         ->map(fn ($name) => route($name))
         ->concat(\App\Models\NewsPost::published()->get()->map(fn ($post) => route('news.show', $post->public_slug)))
         ->concat(\App\Models\Event::all()->map(fn ($event) => route('events.show', $event->public_slug)));
@@ -106,6 +106,8 @@ Route::post('/events/{event:public_id}/admission', [EventController::class, 'adm
 // Membership Application (public)
 Route::redirect('/join', '/register')->name('join');
 Route::get('/membership', fn () => Inertia::render('SLFA/Membership'))->name('membership');
+Route::get('/hospital-services', fn () => Inertia::render('SLFA/HospitalServices'))->name('services.hospital');
+Route::get('/travel-tourism', fn () => Inertia::render('SLFA/TravelServices'))->name('services.travel');
 Route::get('/privacy-policy', fn () => Inertia::render('SLFA/PrivacyPolicy'))->name('privacy');
 Route::get('/terms', fn () => Inertia::render('SLFA/Terms'))->name('terms');
 
@@ -174,6 +176,7 @@ Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')
 
     // News
     Route::resource('news', AdminNewsController::class)->except(['show']);
+    Route::post('/news/{news}/photos', [AdminNewsController::class, 'uploadPhoto'])->name('news.photos.store');
     Route::delete('/news/{news}/photos/{photo}', [AdminNewsController::class, 'destroyPhoto'])->name('news.photos.destroy');
 
     // Events

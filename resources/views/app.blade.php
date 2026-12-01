@@ -13,6 +13,8 @@
                 'contact' => ['Contact SLFA', 'Get in touch with the Sri Lankan Friendship Association.'],
                 'join' => ['Join SLFA', 'Learn how to apply for membership with the Sri Lankan Friendship Association.'],
                 'membership' => ['Membership', 'Find out who can apply to SLFA, how applications are reviewed, and how member profiles work.'],
+                'services.hospital' => ['Hospital Services in India', 'Explore medical specialities and contact an independent representative for hospital enquiries and patient coordination in India.'],
+                'services.travel' => ['India and Sri Lanka Travel & Tourism', 'Explore destinations, weddings, medical travel and independent travel contacts in India and Sri Lanka.'],
             ];
             $seo = $publicPages[$name] ?? null;
             $post = null;
@@ -33,6 +35,8 @@
                 'happenings' => 'images/kandyan-srilankandance.jpg',
                 'contact' => 'images/slfa-logo.webp',
                 'membership' => 'images/slfa-logo.webp',
+                'services.hospital' => 'images/slfa-logo.webp',
+                'services.travel' => 'images/services/sigiriya.webp',
             ];
             $imagePath = $post?->og_image_path ?: $post?->cover_image_path ?: $event?->og_image_path ?: $event?->cover_image_path;
             $image = $imagePath

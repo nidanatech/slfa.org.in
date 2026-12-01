@@ -2,9 +2,10 @@ import React from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import { ArrowLeft, Save } from 'lucide-react';
+import { useNewsSave } from './useNewsSave';
 
 export default function Create({ auth }) {
-    const { data, setData, post, processing, errors } = useForm({
+    const { data, setData, setError, clearErrors, errors } = useForm({
         title: '',
         category: '',
         body: '',
@@ -16,10 +17,7 @@ export default function Create({ auth }) {
         gallery_images: [],
     });
 
-    const submit = (e) => {
-        e.preventDefault();
-        post(route('admin.news.store'), { forceFormData: true });
-    };
+    const { submit, busy, progress } = useNewsSave({ data, setData, setError, clearErrors });
 
     return (
         <AdminLayout user={auth.user}>
@@ -79,7 +77,7 @@ export default function Create({ auth }) {
                     <div>
                         <label htmlFor="news-photos" className="block text-sm font-medium text-gray-700 mb-1">Photo gallery (optional)</label>
                         <input id="news-photos" name="gallery_images" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" onChange={e => setData('gallery_images', Array.from(e.target.files))} className="w-full border border-gray-300 rounded-lg p-2.5 text-sm" />
-                        <p className="mt-1 text-xs text-gray-500">Up to 12 images, 5 MB each. The first photo becomes the cover if no separate cover is chosen.</p>
+                        <p className="mt-1 text-xs text-gray-500">Up to 50 images at a time, 5 MB each. The first photo becomes the cover if no separate cover is chosen.</p>
                         {errors.gallery_images && <p className="text-sm text-red-600 mt-1">{errors.gallery_images}</p>}
                     </div>
 
@@ -100,10 +98,10 @@ export default function Create({ auth }) {
                     <div className="flex justify-end pt-4 border-t border-gray-100">
                         <button
                             type="submit"
-                            disabled={processing}
+                            disabled={busy}
                             className="flex items-center gap-2 px-6 py-2.5 bg-[#1B7A4A] text-white rounded-lg text-sm font-normal hover:bg-[#1B7A4A]/90 transition-colors disabled:opacity-50"
                         >
-                            <Save className="w-4 h-4" /> Save Post
+                            <Save className="w-4 h-4" /> {progress || (busy ? 'Saving…' : 'Save Post')}
                         </button>
                     </div>
                 </form>

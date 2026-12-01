@@ -4,9 +4,10 @@ import AdminLayout from '@/Layouts/AdminLayout';
 import { ArrowLeft, Save } from 'lucide-react';
 import dayjs from 'dayjs';
 import { coverImageUrl } from '@/lib/coverImageUrl';
+import { useNewsSave } from './useNewsSave';
 
 export default function Edit({ auth, post }) {
-    const { data, setData, post: submitPost, processing, errors } = useForm({
+    const { data, setData, setError, clearErrors, errors } = useForm({
         title: post.title || '',
         category: post.category || '',
         body: post.body || '',
@@ -19,10 +20,7 @@ export default function Edit({ auth, post }) {
         _method: 'put',
     });
 
-    const submit = (e) => {
-        e.preventDefault();
-        submitPost(route('admin.news.update', post.id), { forceFormData: true });
-    };
+    const { submit, busy, progress } = useNewsSave({ data, setData, setError, clearErrors, initialId: post.id });
 
     return (
         <AdminLayout user={auth.user}>
@@ -83,7 +81,7 @@ export default function Edit({ auth, post }) {
                     <div>
                         <label htmlFor="news-photos" className="block text-sm font-medium text-gray-700 mb-1">Add gallery photos</label>
                         <input id="news-photos" name="gallery_images" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" onChange={e => setData('gallery_images', Array.from(e.target.files))} className="w-full border border-gray-300 rounded-lg p-2.5 text-sm" />
-                        <p className="mt-1 text-xs text-gray-500">Up to 12 images per upload, 5 MB each.</p>
+                        <p className="mt-1 text-xs text-gray-500">Up to 50 images at a time, 5 MB each.</p>
                         {errors.gallery_images && <p className="text-sm text-red-600 mt-1">{errors.gallery_images}</p>}
                         {post.photos?.length > 0 && <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">{post.photos.map(photo => <div key={photo.id}><img src={coverImageUrl(photo.path)} alt={photo.caption || post.title} className="aspect-square w-full object-cover" /><button type="button" onClick={() => { if (window.confirm('Remove this photo?')) router.delete(route('admin.news.photos.destroy', [post.id, photo.id]), { preserveScroll: true }); }} className="mt-1 text-xs font-normal text-red-700 hover:underline">Remove photo</button></div>)}</div>}
                     </div>
@@ -105,10 +103,10 @@ export default function Edit({ auth, post }) {
                     <div className="flex justify-end pt-4 border-t border-gray-100">
                         <button
                             type="submit"
-                            disabled={processing}
+                            disabled={busy}
                             className="flex items-center gap-2 px-6 py-2.5 bg-[#1B7A4A] text-white rounded-lg text-sm font-normal hover:bg-[#1B7A4A]/90 transition-colors disabled:opacity-50"
                         >
-                            <Save className="w-4 h-4" /> Save Changes
+                            <Save className="w-4 h-4" /> {progress || (busy ? 'Saving…' : 'Save Changes')}
                         </button>
                     </div>
                 </form>

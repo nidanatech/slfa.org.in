@@ -83,6 +83,7 @@ class AdminGalleryController extends Controller
         ]);
 
         $path = $request->file('file')->store('gallery', 'public');
+        if (! $path) return response()->json(['message' => 'Unable to save media.'], 500);
         $type = str_contains($request->file('file')->getMimeType(), 'video') ? 'video' : 'image';
 
         $album->media()->create([
@@ -90,12 +91,14 @@ class AdminGalleryController extends Controller
             'type' => $type,
             'programme_item_id' => $request->input('programme_item_id') ?: null,
             'caption' => $request->input('caption'),
+            'sort_order' => (int) $album->media()->max('sort_order') + 1,
         ]);
 
         if ($type === 'image' && !$album->cover_image_path) {
             $album->update(['cover_image_path' => $path]);
         }
 
+        if ($request->expectsJson()) return response()->json(['message' => 'Media uploaded.'], 201);
         return back()->with('success', 'Media uploaded.');
     }
 

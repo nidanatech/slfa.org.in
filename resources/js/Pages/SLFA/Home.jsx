@@ -118,6 +118,7 @@ export default function Home({ auth, latestNews = [], upcomingEvents = [] }) {
             </section>
 
             <InterestExplorer />
+            <section className="service-band"><div className="service-section cream-container"><p className="cream-eyebrow">Beyond the community</p><h2 className="cream-title">Support for your <em>journey.</em></h2><p className="service-intro">Explore hospital coordination and travel services from independent representatives and companies.</p><div className="home-service-links"><Link href={route('services.hospital')}><span>Hospital services<small>Information and patient coordination</small></span><ArrowRight size={20} aria-hidden="true" /></Link><Link href={route('services.travel')}><span>Travel & tourism<small>Explore India and Sri Lanka</small></span><ArrowRight size={20} aria-hidden="true" /></Link></div></div></section>
             <section className="cream-section cream-updates" aria-labelledby="updates-title">
                 <div className="cream-container">
                     <div className="cream-section-heading">

@@ -34,7 +34,7 @@ class AdminNewsController extends Controller
             'meta_description' => 'nullable|string|max:320',
             'cover_image' => 'nullable|image|mimes:jpeg,png,webp,avif|max:5120',
             'og_image' => 'nullable|image|mimes:jpeg,png,webp,avif|max:5120',
-            'gallery_images' => 'nullable|array|max:12',
+            'gallery_images' => 'nullable|array|max:50',
             'gallery_images.*' => 'image|mimes:jpeg,png,webp,avif|max:5120',
         ]);
 
@@ -52,6 +52,7 @@ class AdminNewsController extends Controller
         $news = NewsPost::create($validated);
         $this->addPhotos($request, $news);
 
+        if ($request->expectsJson()) return response()->json(['id' => $news->id], 201);
         return redirect()->route('admin.news.index')->with('success', 'News post created.');
     }
 
@@ -71,7 +72,7 @@ class AdminNewsController extends Controller
             'meta_description' => 'nullable|string|max:320',
             'cover_image' => 'nullable|image|mimes:jpeg,png,webp,avif|max:5120',
             'og_image' => 'nullable|image|mimes:jpeg,png,webp,avif|max:5120',
-            'gallery_images' => 'nullable|array|max:12',
+            'gallery_images' => 'nullable|array|max:50',
             'gallery_images.*' => 'image|mimes:jpeg,png,webp,avif|max:5120',
         ]);
 
@@ -91,7 +92,18 @@ class AdminNewsController extends Controller
         $news->update($validated);
         $this->addPhotos($request, $news);
 
+        if ($request->expectsJson()) return response()->json(['id' => $news->id]);
         return redirect()->route('admin.news.index')->with('success', 'News post updated.');
+    }
+
+    public function uploadPhoto(Request $request, NewsPost $news)
+    {
+        $request->validate(['file' => 'required|image|mimes:jpeg,png,webp,avif|max:5120']);
+        $path = $request->file('file')->store('news-gallery', 'public');
+        if (! $path) return response()->json(['message' => 'Unable to save photo.'], 500);
+        $news->photos()->create(['path' => $path, 'sort_order' => (int) $news->photos()->max('sort_order') + 1]);
+        if (! $news->cover_image_path) $news->update(['cover_image_path' => $path]);
+        return response()->json(['message' => 'Photo uploaded.'], 201);
     }
 
     public function destroy(NewsPost $news)
