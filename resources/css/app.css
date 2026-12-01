@@ -1268,3 +1268,20 @@ section.bg-\[\#faf9f7\] {
 }
 @media(max-width:420px) { .travel-destinations-section .travel-destination-copy ul { grid-template-columns: 1fr; } }
 @media(prefers-reduced-motion:reduce) { .travel-hero-actions a { transition: none; } }
+
+/* Each destination has its own background slideshow and controls. */
+.travel-destination-panels { display: grid; gap: 36px; margin-top: 52px; }
+.travel-destination-panel { position: relative; isolation: isolate; overflow: hidden; background: #fff; }
+.travel-destination-slides { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.travel-destination-slides img { position: absolute; top: 0; right: 0; width: 74%; height: 100%; object-fit: cover; object-position: center; }
+.travel-destination-veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#fff 20%,#fffffff5 37%,#ffffffc4 52%,#ffffff20 77%),linear-gradient(0deg,#ffffffa8,transparent 18%,transparent 85%,#ffffff45); }
+.travel-destination-panel .travel-destination-copy { width: 55%; max-width: 610px; min-height: 590px; padding: clamp(28px,4vw,54px); }
+.travel-destination-panel .travel-destination-controls { max-width: 360px; margin-top: 32px; border-color: #cdded1; }
+.travel-destination-controls button { color: #176a42; }
+@media(max-width:767px) {
+ .travel-destination-panels { gap: 26px; margin-top: 32px; }
+ .travel-destination-slides img { width: 100%; height: 300px; object-position: center; }
+ .travel-destination-veil { background: linear-gradient(180deg,#ffffff00 0,#ffffff55 150px,#fffffff0 260px,#fff 315px); }
+ .travel-destination-panel .travel-destination-copy { width: 100%; max-width: none; min-height: 0; padding: 215px 24px 30px; }
+ .travel-destination-panel .travel-destination-controls { margin-top: 25px; }
+}
