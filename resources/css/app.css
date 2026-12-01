@@ -1223,3 +1223,48 @@ section.bg-\[\#faf9f7\] {
 @media(max-width:767px) { .service-section { padding-block: 60px; } .service-contact, .service-destinations article { grid-template-columns: 1fr; gap: 26px; } .service-destinations article:nth-child(even) .service-destination-image { order: 0; } .service-providers, .home-service-links { grid-template-columns: 1fr; gap: 18px; } }
 @media(max-width:480px) { .service-specialties, .service-steps { grid-template-columns: 1fr; } }
 @media(prefers-reduced-motion:reduce) { .service-destination-image img, .service-inspiration img, .home-service-links svg { transition: none; transform: none !important; } }
+
+/* Travel: let the landscape lead, followed by an editorial destination guide. */
+.travel-hero { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 88svh; overflow: hidden; background: #203b30 url('/images/hero/srilanka-poster.webp') center / cover no-repeat; color: #fff; text-align: center; }
+.travel-hero-video { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: saturate(1.12) contrast(1.08) brightness(.93); pointer-events: none; }
+.travel-hero-content { padding-block: 150px 120px; }
+.travel-hero-content > p:first-child { color: #fff; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; text-shadow: 0 2px 12px #000,0 1px 4px #000; }
+.slfa-brand .travel-hero h1 { margin: 25px auto 0; max-width: 900px; color: #fff; font-size: clamp(48px,7vw,96px); font-weight: 300; letter-spacing: -.045em; line-height: 1; text-shadow: 0 3px 24px #000b,0 1px 4px #000b; }
+.travel-hero-intro { max-width: 660px; margin: 24px auto 0; color: #fff; font-size: clamp(16px,1.5vw,20px); font-weight: 300; line-height: 1.7; text-shadow: 0 2px 12px #000,0 1px 4px #000; }
+.travel-hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 26px; margin-top: 30px; }
+.travel-hero-actions a { display: inline-flex; align-items: center; gap: 9px; border-bottom: 1px solid #fff; padding: 8px 0; color: #fff; font-size: 14px; text-shadow: 0 1px 10px #000; transition: gap .25s ease; }
+.travel-hero-actions a:hover, .travel-hero-actions a:focus-visible { gap: 15px; }
+.travel-hero-scroll { position: absolute; bottom: 32px; left: 50%; width: 40px; height: 40px; transform: translateX(-50%); }
+.travel-hero-scroll span { position: absolute; left: 12px; top: 9px; width: 16px; height: 16px; border-right: 1.5px solid #fff; border-bottom: 1.5px solid #fff; transform: rotate(45deg); filter: drop-shadow(0 2px 4px #000); }
+.travel-destinations-section { background: #f9fbf9; }
+.travel-destinations-heading { display: flex; justify-content: space-between; align-items: end; gap: 36px; }
+.travel-destinations-heading > p { max-width: 300px; color: #52615a; font-size: 15px; font-weight: 300; line-height: 1.7; }
+.travel-destinations-section .service-destinations { gap: 68px; margin-top: 52px; }
+.travel-destinations-section .service-destinations article { grid-template-columns: 1.1fr .9fr; gap: clamp(32px,6vw,84px); }
+.travel-destinations-section .service-destination-image { position: relative; background: #dce8dd; }
+.travel-destinations-section .service-destination-image img { aspect-ratio: 6 / 5; }
+.travel-destinations-section .service-destination-image > span { position: absolute; left: 22px; bottom: 20px; padding: 9px 15px; background: rgba(255,255,255,.94); color: #1b6f46; font-size: 13px; letter-spacing: .08em; }
+.travel-destination-copy { padding-block: 10px; }
+.travel-destinations-section .travel-destination-copy h3 { margin: 0; color: #1f2937; font-size: clamp(38px,4vw,55px); font-weight: 300; letter-spacing: -.04em; line-height: 1.1; }
+.travel-destinations-section .travel-destination-copy > p:not(.cream-eyebrow) { max-width: 430px; margin-top: 16px; font-size: 17px; font-weight: 300; }
+.travel-destination-copy h4 { margin-top: 28px; color: #a45116; font-size: 11px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; }
+.travel-destinations-section .travel-destination-copy ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 20px; margin: 14px 0 0; padding: 0; list-style: none; }
+.travel-destination-copy li { border-top: 1px solid #dce6dc; padding: 10px 0; font-size: 14px; font-weight: 300; line-height: 1.5; }
+.travel-destination-copy .cream-link { margin-top: 20px; }
+.travel-destinations-section .service-inspiration { margin-top: 95px; border-top: 1px solid #dce6dc; padding-top: 40px; }
+.travel-destinations-section .service-inspiration h3 { font-size: clamp(30px,3vw,40px); letter-spacing: -.03em; }
+.travel-destinations-section .service-inspiration figcaption { font-size: 16px; font-weight: 300; }
+@media(max-width:767px) {
+ .travel-hero { min-height: 80svh; }
+ .travel-hero-content { padding-block: 140px 100px; }
+ .travel-hero-video { object-position: 58% center; }
+ .travel-hero-content > p:first-child { line-height: 1.7; }
+ .travel-destinations-heading { display: block; }
+ .travel-destinations-heading > p { margin-top: 18px; }
+ .travel-destinations-section .service-destinations { gap: 50px; margin-top: 32px; }
+ .travel-destinations-section .service-destinations article { grid-template-columns: 1fr; gap: 24px; }
+ .travel-destinations-section .service-destination-image img { aspect-ratio: 4 / 3; }
+ .travel-destinations-section .service-inspiration { margin-top: 64px; }
+}
+@media(max-width:420px) { .travel-destinations-section .travel-destination-copy ul { grid-template-columns: 1fr; } }
+@media(prefers-reduced-motion:reduce) { .travel-hero-actions a { transition: none; } }
