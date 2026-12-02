@@ -31,6 +31,7 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
+            'publicContacts' => fn () => \App\Models\PublicContact::where('is_visible', true)->orderBy('display_order')->orderBy('id')->get(['id', 'category', 'name', 'person', 'address', 'phones', 'whatsapp', 'email', 'website', 'website_label'])->groupBy('category'),
             'auth' => [
                 'user' => $request->user(),
             ],

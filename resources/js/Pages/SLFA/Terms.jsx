@@ -61,10 +61,8 @@ export default function Terms({ auth }) {
                             <h2 className="text-xl font-normal text-[#172130] mb-3">5. Governing Law &amp; Contact</h2>
                             <p>
                                 These terms are governed by the laws of India, with jurisdiction in Chennai, Tamil Nadu. For any questions,
-                                contact us at{' '}
-                                <a href="mailto:info@slfa.org.in" className="text-[#167747] underline underline-offset-4">
-                                    info@slfa.org.in
-                                </a>.
+                                contact us through our{' '}
+                                <Link href={route('contact')} className="text-[#167747] underline underline-offset-4">contact page</Link>.
                             </p>
                         </section>
                     </div>

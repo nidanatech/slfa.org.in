@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\AdminCommitteeController;
 use App\Http\Controllers\Admin\AdminDocumentController;
 use App\Http\Controllers\Admin\AdminPaymentController;
 use App\Http\Controllers\Admin\AdminContactMessageController;
+use App\Http\Controllers\Admin\AdminPublicContactController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -204,6 +205,10 @@ Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')
     Route::get('/messages', [AdminContactMessageController::class, 'index'])->name('messages.index');
     Route::patch('/messages/{message}/read', [AdminContactMessageController::class, 'markRead'])->name('messages.read');
     Route::delete('/messages/{message}', [AdminContactMessageController::class, 'destroy'])->name('messages.destroy');
+    Route::get('/public-contacts', [AdminPublicContactController::class, 'index'])->name('public-contacts.index');
+    Route::post('/public-contacts', [AdminPublicContactController::class, 'store'])->name('public-contacts.store');
+    Route::put('/public-contacts/{publicContact}', [AdminPublicContactController::class, 'update'])->name('public-contacts.update');
+    Route::delete('/public-contacts/{publicContact}', [AdminPublicContactController::class, 'destroy'])->name('public-contacts.destroy');
 
 });
 

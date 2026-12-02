@@ -1,12 +1,14 @@
-import { Head, useForm } from '@inertiajs/react';
+import { Head, useForm, usePage } from '@inertiajs/react';
 import SLFAWebsiteLayout from '@/Layouts/SLFAWebsiteLayout';
-import { MapPin, Phone, Mail, Send } from 'lucide-react';
+import { Send } from 'lucide-react';
 import InputError from '@/Components/InputError';
 import { motion, useReducedMotion } from 'motion/react';
 import SLFAPageHero from '@/Components/SLFAPageHero';
+import PublicContactDetails from '@/Components/PublicContactDetails';
 
 
 export default function Contact({ auth, flash }) {
+    const contacts = usePage().props.publicContacts?.site || [];
     const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
         email: '',
@@ -18,24 +20,6 @@ export default function Contact({ auth, flash }) {
         e.preventDefault();
         post(route('contact.store'), { onSuccess: () => reset() });
     };
-
-    const contactInfo = [
-        {
-            icon: MapPin,
-            title: 'Registered Office',
-            detail: <>164/27B, Dr. P. J. Thomas Avenue,<br />Injambakkam, Chennai-600115</>
-        },
-        {
-            icon: Phone,
-            title: 'Phone Number',
-            detail: <a href="tel:+919884088808" className="hover:text-[#1B7A4A] transition-colors">+91 98840 88808</a>
-        },
-        {
-            icon: Mail,
-            title: 'Email Address',
-            detail: <a href="mailto:info@slfa.org.in" className="hover:text-[#1B7A4A] transition-colors">info@slfa.org.in</a>
-        }
-    ];
 
     const reduceMotion = useReducedMotion();
     const inputClass = "w-full bg-[#FAF7F2] border border-gray-200 rounded-xl px-4 py-3 text-gray-800 font-lato text-sm focus:outline-none focus:ring-2 focus:ring-[#1B7A4A]/40 focus:border-[#1B7A4A] transition-all duration-300 placeholder-gray-400";
@@ -61,21 +45,17 @@ export default function Contact({ auth, flash }) {
                             </p>
 
                             <div className="space-y-5">
-                                {contactInfo.map((item, idx) => (
+                                {contacts.map((item, idx) => (
                                     <motion.div
-                                        key={idx}
+                                        key={item.id}
                                         initial={reduceMotion ? false : { opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: idx * 0.1 }}
-                                        className="group flex items-start gap-5 border-t border-[#d8ded2] py-5"
+                                        className="group border-t border-[#d8ded2] py-5 public-site-contact"
                                     >
-                                        <div className="w-12 h-12 flex items-center justify-center shrink-0">
-                                            <item.icon className="w-5 h-5 text-[#1B7A4A]" strokeWidth={1.5} />
-                                        </div>
-                                        <div>
-                                            <h3 className="font-normal text-gray-900 font-lato text-lg mb-1">{item.title}</h3>
-                                            <p className="text-gray-500 font-lato text-sm leading-relaxed">{item.detail}</p>
-                                        </div>
+                                        <h3 className="font-normal text-gray-900 font-lato text-lg mb-1">{item.name}</h3>
+                                        <PublicContactDetails contact={item} />
                                     </motion.div>
                                 ))}
+                                {!contacts.length && <p className="text-gray-600">Contact details are currently unavailable. Please use the form to send a message.</p>}
                             </div>
                         </motion.div>
 

@@ -1,9 +1,10 @@
 import React from 'react';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import SLFAWebsiteLayout from '@/Layouts/SLFAWebsiteLayout';
 import { ArrowLeft } from 'lucide-react';
 
 export default function PrivacyPolicy({ auth }) {
+    const office = (usePage().props.publicContacts?.site || []).find(contact => contact.name.trim().toLowerCase() === 'registered office' && contact.address);
     return (
         <SLFAWebsiteLayout user={auth?.user} cream>
             <Head title="Privacy Policy" />
@@ -26,8 +27,7 @@ export default function PrivacyPolicy({ auth }) {
                             <p>
                                 The Sri Lankan Friendship Association of South India (&ldquo;SLFA&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;)
                                 operates <strong>slfa.org.in</strong> to connect members, manage community events, and administer
-                                membership services from our registered office at 164/27B, Dr. P. J. Thomas Avenue, Injambakkam,
-                                Chennai 600115, India.
+                                membership services{office && <> from our registered office at {office.address}</>}. You can find our current details on the <Link href={route('contact')} className="text-[#167747] underline underline-offset-4">contact page</Link>.
                             </p>
                         </section>
 
@@ -62,10 +62,8 @@ export default function PrivacyPolicy({ auth }) {
                             <h2 className="text-xl font-normal text-[#172130] mb-3">5. Your Rights &amp; Contact</h2>
                             <p>
                                 You may review, update, or request deletion of your personal profile at any time through your account
-                                settings or by writing to{' '}
-                                <a href="mailto:info@slfa.org.in" className="text-[#167747] underline underline-offset-4">
-                                    info@slfa.org.in
-                                </a>.
+                                settings or by contacting us through our{' '}
+                                <Link href={route('contact')} className="text-[#167747] underline underline-offset-4">contact page</Link>.
                             </p>
                         </section>
                     </div>

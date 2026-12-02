@@ -1,9 +1,11 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import BrandMark from '@/Components/BrandMark';
+import PublicContactDetails from '@/Components/PublicContactDetails';
 
 export default function SLFAWebsiteLayout({ children, user, darkNav = false, vibrant = false, cream = true, transparentNav = false }) {
+    const siteContacts = usePage().props.publicContacts?.site || [];
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
@@ -162,10 +164,7 @@ export default function SLFAWebsiteLayout({ children, user, darkNav = false, vib
                         </nav>
                         <div className="cream-footer-contact">
                             <h3>Stay connected</h3>
-                            <address>164/27B, Dr. P. J. Thomas Avenue,<br />Injambakkam, Chennai 600115</address>
-                            <a href="tel:+919884088808">+91 98840 88808</a>
-                            <a href="mailto:info@slfa.org.in">info@slfa.org.in</a>
-                            <a href="https://www.facebook.com/slfaorg" target="_blank" rel="noopener noreferrer" className="cream-footer-social">Follow us on Facebook <ArrowUpRight size={14} className="inline-block align-middle" aria-hidden="true" /></a>
+                            {siteContacts.length ? siteContacts.map(contact => <div className="footer-contact-record" key={contact.id}>{siteContacts.length > 1 && <p className="footer-contact-name">{contact.name}</p>}<PublicContactDetails contact={contact} icons={false} /></div>) : <Link href={route('contact')}>Contact SLFA</Link>}
                         </div>
                     </div>
                     <div className="cream-footer-bottom">
@@ -213,10 +212,7 @@ export default function SLFAWebsiteLayout({ children, user, darkNav = false, vib
                         <div className="md:col-span-4">
                             <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-[#D4AF37] mb-8 font-lato">Connect With Us</h4>
                             <ul className="space-y-4 text-gray-400 font-abhaya font-light text-xl">
-                                <li className="leading-relaxed">164/27B, Dr. P. J. Thomas Avenue,<br />Injambakkam, Chennai-600115</li>
-                                <li><a href="tel:+919884088808" className="hover:text-[#D4AF37] transition-colors">+91 98840 88808</a></li>
-                                <li><a href="mailto:info@slfa.org.in" className="hover:text-[#D4AF37] transition-colors">info@slfa.org.in</a></li>
-                                <li><a href="https://www.facebook.com/slfaorg" target="_blank" rel="noopener noreferrer" className="hover:text-[#D4AF37] transition-colors">Facebook</a></li>
+                                {siteContacts.map(contact => <li key={contact.id}>{siteContacts.length > 1 && <p>{contact.name}</p>}<PublicContactDetails contact={contact} icons={false} /></li>)}
                             </ul>
                         </div>
                     </div>

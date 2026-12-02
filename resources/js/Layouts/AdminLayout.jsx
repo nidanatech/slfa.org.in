@@ -4,7 +4,7 @@ import BrandMark from '@/Components/BrandMark';
 import {
     LayoutDashboard, Users, FileText, Calendar,
     Image as ImageIcon, Upload, Menu, X, CreditCard,
-    MessageSquare, Settings, LogOut, Bell, Shield, UserCircle
+    MessageSquare, Settings, LogOut, Bell, Shield, UserCircle, ContactRound
 } from 'lucide-react';
 
 export default function AdminLayout({ user, children }) {
@@ -22,6 +22,7 @@ export default function AdminLayout({ user, children }) {
         { name: 'Documents', href: route('admin.documents.index'), icon: Upload, current: url.startsWith('/admin/documents') },
         { name: 'Payments', href: route('admin.payments.index'), icon: CreditCard, current: url.startsWith('/admin/payments') },
         { name: 'Messages', href: route('admin.messages.index'), icon: MessageSquare, current: url.startsWith('/admin/messages') },
+        { name: 'Website contacts', href: route('admin.public-contacts.index'), icon: ContactRound, current: url.startsWith('/admin/public-contacts') },
         { name: 'Committee', href: route('admin.committee.index'), icon: Settings, current: url.startsWith('/admin/committee') },
         { name: 'My account', href: route('profile.edit'), icon: UserCircle, current: url.startsWith('/profile') },
     ];

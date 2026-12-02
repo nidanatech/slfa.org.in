@@ -1306,3 +1306,19 @@ section.bg-\[\#faf9f7\] {
  .brand-hero-background img { height: 330px; object-position: center 30%; }
  .brand-hero-background-veil { background: linear-gradient(180deg,rgba(255,255,255,.04) 0,rgba(255,255,255,.1) 155px,rgba(255,255,255,.84) 260px,#fff 330px); }
 }
+
+/* Public contact details share the same editable source across the website. */
+.public-contact-address { white-space: pre-wrap; }
+.public-contact-links { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 18px; font-size: 14px; }
+.public-contact-links a { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; color: #176a42; overflow-wrap: anywhere; }
+.public-contact-links a svg { flex: 0 0 auto; }
+.public-contact-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.service-medical-contacts { display: grid; gap: 28px; align-content: start; }
+.service-medical-contacts article { border-top: 1px solid #dbe6dc; padding-top: 18px; }
+.service-medical-contacts h3 { color: #1f2937; font-size: 23px; font-weight: 300; }
+.service-medical-contacts p, .public-site-contact p { margin-top: 8px; color: #52615a; font-size: 14px; line-height: 1.75; }
+.footer-contact-record + .footer-contact-record { margin-top: 24px; }
+.slfa-cream .cream-footer-contact .footer-contact-name { margin-bottom: 6px; color: #26342c; font-size: 14px; }
+.slfa-cream .cream-footer-contact .public-contact-address { color: #52615a; font-size: 14px; }
+.slfa-cream .cream-footer-contact .public-contact-links { margin-top: 12px; gap: 8px; }
+.slfa-cream .cream-footer-contact .public-contact-links a { color: #35473d; font-size: 14px; }
