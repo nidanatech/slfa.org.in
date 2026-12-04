@@ -23,6 +23,7 @@ export default function SLFAWebsiteLayout({ children, user, darkNav = false, vib
         { name: 'Membership', href: route('membership') },
         { name: 'News & Events', href: route('happenings') },
         { name: 'Contact', href: route('contact') },
+        { name: 'Payment', href: route('payment.public') },
     ];
 
     // If darkNav, start transparent over dark bg; link colour starts white
@@ -152,7 +153,7 @@ export default function SLFAWebsiteLayout({ children, user, darkNav = false, vib
                             <h3>Explore SLFA</h3>
                             <ul>
                                 {navLinks.map(link => <li key={link.name}><Link href={link.href}>{link.name}</Link></li>)}
-                                <li><Link href={route('services.hospital')}>Hospital services</Link></li><li><Link href={route('services.travel')}>Travel & tourism</Link></li>
+                                <li><Link href={route('services.hospital')}>Hospital services</Link></li><li><Link href={route('services.travel')}>Travel & tourism</Link></li><li><Link href={route('payment.public')}>Payment details</Link></li>
                             </ul>
                         </nav>
                         <nav aria-label="Legal and member links" className="cream-footer-nav">

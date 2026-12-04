@@ -8,6 +8,7 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PaymentSubmissionController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AdminMemberController;
@@ -109,6 +110,8 @@ Route::redirect('/join', '/register')->name('join');
 Route::get('/membership', fn () => Inertia::render('SLFA/Membership'))->name('membership');
 Route::get('/hospital-services', fn () => Inertia::render('SLFA/HospitalServices'))->name('services.hospital');
 Route::get('/travel-tourism', fn () => Inertia::render('SLFA/TravelServices'))->name('services.travel');
+Route::get('/payment', [PaymentSubmissionController::class, 'show'])->name('payment.public');
+Route::post('/payment', [PaymentSubmissionController::class, 'store'])->middleware('throttle:5,1')->name('payment.submit');
 Route::get('/privacy-policy', fn () => Inertia::render('SLFA/PrivacyPolicy'))->name('privacy');
 Route::get('/terms', fn () => Inertia::render('SLFA/Terms'))->name('terms');
 
@@ -200,6 +203,8 @@ Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')
 
     // Payments (read-only log)
     Route::get('/payments', [AdminPaymentController::class, 'index'])->name('payments.index');
+    Route::get('/payment-submissions/{submission}/screenshot', [AdminPaymentController::class, 'screenshot'])->name('payment-submissions.screenshot');
+    Route::patch('/payment-submissions/{submission}', [AdminPaymentController::class, 'updateSubmission'])->name('payment-submissions.update');
 
     // Contact Messages
     Route::get('/messages', [AdminContactMessageController::class, 'index'])->name('messages.index');

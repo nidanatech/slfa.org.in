@@ -12,7 +12,7 @@ const fieldClass = 'mt-1 block w-full rounded-md border-gray-300 text-sm focus:b
 
 function ContactForm({ contact, onClose }) {
     const { data, setData, post, put, processing, errors, transform } = useForm({
-        category: contact.category || 'site', name: contact.name || '', person: contact.person || '', address: contact.address || '',
+        category: contact.category || 'site', country: contact.country || '', name: contact.name || '', person: contact.person || '', address: contact.address || '',
         phones_text: (contact.phones || []).join('\n'), whatsapp: contact.whatsapp || '', email: contact.email || '',
         website: contact.website || '', website_label: contact.website_label || '', display_order: contact.display_order ?? 0,
         is_visible: contact.is_visible ?? true,
@@ -29,6 +29,7 @@ function ContactForm({ contact, onClose }) {
     return <form onSubmit={submit} className="mb-8 space-y-5 rounded-lg border border-[#d8ded2] bg-white p-5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-normal">{contact.id ? 'Edit contact' : 'Add contact'}</h2><button type="button" onClick={onClose} className="text-sm text-gray-600 underline">Cancel</button></div>
         <label className="block text-sm text-gray-700">Where to show this contact<select className={fieldClass} value={data.category} onChange={event => setData('category', event.target.value)}>{groups.map(([id, title]) => <option key={id} value={id}>{title}</option>)}</select>{errors.category && <span className="text-red-700">{errors.category}</span>}</label>
+        {data.category === 'travel' && <label className="block text-sm text-gray-700">Country<select className={fieldClass} value={data.country} onChange={event => setData('country', event.target.value)}><option value="">Other / not specified</option><option value="sri_lanka">Sri Lanka</option><option value="india">India</option></select>{errors.country && <span className="text-red-700">{errors.country}</span>}</label>}
         <div className="grid gap-4 sm:grid-cols-2">{field('name', 'Name or organisation', 'text', { required: true, maxLength: 255 })}{field('person', 'Contact person (optional)', 'text', { maxLength: 255 })}</div>
         <label className="block text-sm text-gray-700">Address (optional)<textarea className={fieldClass} rows="2" maxLength={2000} value={data.address} onChange={event => setData('address', event.target.value)} />{errors.address && <span className="text-red-700">{errors.address}</span>}</label>
         <div className="grid gap-4 sm:grid-cols-2"><label className="block text-sm text-gray-700">Phone numbers, one per line (optional)<textarea className={fieldClass} rows="3" value={data.phones_text} onChange={event => setData('phones_text', event.target.value)} placeholder="+91 98840 88808" />{phoneError && <span className="mt-1 block text-red-700">{errors[phoneError]}</span>}</label>{field('whatsapp', 'WhatsApp, include country code (optional)', 'tel', { placeholder: '+91 98765 43210' })}</div>

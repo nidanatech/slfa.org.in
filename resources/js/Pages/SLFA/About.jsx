@@ -10,6 +10,8 @@ const connections = [
     ['01', 'Belonging', 'A welcoming place for people with Sri Lankan roots to meet and stay connected in South India.'],
     ['02', 'Culture', 'Gatherings and shared experiences that keep traditions present for every generation.'],
     ['03', 'Support', 'A community that looks out for one another and creates lasting relationships.'],
+    ['04', 'Medical Services', 'Connect with independent representatives for hospital information and patient coordination.'],
+    ['05', 'Tourism Services', 'Discover independent travel providers for journeys in Sri Lanka and India.'],
 ];
 
 function CommitteePortrait({ member, columns }) {
@@ -30,8 +32,8 @@ function CommitteePortrait({ member, columns }) {
         </div>
         <h4 className="mt-5 font-lato text-[1.65rem] font-normal leading-[1.05] text-[#101723]">{member.name}</h4>
         <p className="mt-3 font-lato text-xs font-normal uppercase tracking-[0.14em] text-[#9d531b]">{member.role}</p>
-        {member.company && <p className="mt-2 font-lato text-sm text-gray-600">{member.company}</p>}
-        {member.designation && <p className="mt-1 font-lato text-xs text-gray-500">{member.designation}</p>}
+        {member.designation && <p className="mt-2 font-lato text-sm text-gray-600">{member.designation}</p>}
+        {member.company && <p className="mt-1 font-lato text-xs text-gray-500">{member.company}</p>}
     </article>;
 }
 

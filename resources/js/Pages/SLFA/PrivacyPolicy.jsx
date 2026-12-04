@@ -36,7 +36,7 @@ export default function PrivacyPolicy({ auth }) {
                             <ul className="list-disc pl-5 space-y-2">
                                 <li><strong>Membership &amp; Profile Details:</strong> Name, email address, phone/WhatsApp number, residential address, occupation, family member details, and identity verification documents submitted during registration.</li>
                                 <li><strong>Event &amp; Inquiry Records:</strong> Event RSVPs, admission requests, and messages submitted through our contact form.</li>
-                                <li><strong>Payment Verification:</strong> Membership and event payments are processed via Razorpay. We store transaction references and payment status, and never store your full card or UPI credentials.</li>
+                                <li><strong>Payment Verification:</strong> When you share a payment reference or screenshot, SLFA stores it with your contact and payment details for review. Payment screenshots are accessible to authorised administrators. Please do not submit card credentials or passwords.</li>
                                 <li><strong>Technical &amp; Session Data:</strong> Essential session cookies required for secure authentication and CSRF protection.</li>
                             </ul>
                         </section>

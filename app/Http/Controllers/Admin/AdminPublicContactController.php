@@ -39,6 +39,7 @@ class AdminPublicContactController extends Controller
     {
         $data = $request->validate([
             'category' => ['required', Rule::in(['site', 'travel', 'medical'])],
+            'country' => ['nullable', Rule::in(['india', 'sri_lanka'])],
             'name' => 'required|string|max:255',
             'person' => 'nullable|string|max:255',
             'address' => 'nullable|string|max:2000',
